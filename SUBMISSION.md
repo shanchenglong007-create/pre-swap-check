@@ -102,7 +102,12 @@ returns 401 without a key.
 ## Final review (2026-12-05 UTC, HEAD e6f4c5d + 1 fix)
 
 Verdict: **PASS — submission-ready on code, not yet submittable**
-(the four missing items above are the only blockers).
+(the four missing items above are the only blockers). Update
+2026-12-06 03:39 UTC: two of the four are now done — public repo
+pushed (7f16a9d) and live demo deployed on the Japan server
+(https://haru-node.duckdns.org:10444/). Remaining blockers are
+only the screenshots and the demo video, then the Superteam
+submission itself.
 - `npm test` 10/10, re-run after the fix; smoke re-run SMOKE OK
   19:02–19:03 UTC.
 - A2 round 3 (R1–R8) closed item by item against the code: shared
@@ -121,21 +126,20 @@ Verdict: **PASS — submission-ready on code, not yet submittable**
 
 ## What is still missing before submitting
 
-- [ ] **Public GitHub repo** — push this folder to a public repo.
-  Status 2026-12-03: local git repo is ready (branch `main` — verify
-  the latest commit with `git log --oneline -1` before pushing),
-  no remote yet, no secrets in tracked files, `npm test` 10/10. Creating the repo was tried two ways and both failed:
-  GitHub connector `create_repository` → `403 Resource not
-  accessible by integration` (the App installation has no
-  repo-creation permission); `gh` CLI is not logged in and no token
-  is stored here. Remaining way: create it in a browser at
-  https://github.com/new signed in with Google as
-  shanchenglong007@gmail.com (public, name `pre-swap-check`), then
-  run the exact commands in [PUSH_INSTRUCTIONS.md](PUSH_INSTRUCTIONS.md).
-- [ ] **Live demo link** — host it somewhere public (free hosting;
-      the app needs a server, it is not a static site). Status
-      2026-12-03: `render.yaml` + `Dockerfile` prepared locally;
-      actual deploy needs a hosting login and is not done.
+- [x] **Public GitHub repo** — done 2026-12-06 03:14 UTC:
+  https://github.com/shanchenglong007-create/pre-swap-check (public,
+  branch `main`, snapshot commit 7f16a9d, 21 files, no secrets).
+  Repo was created in the browser with Google sign-in
+  (shanchenglong007@gmail.com) and pushed with the GitHub connector
+  `push_files` (the connector `create_repository` 403 and the
+  un-logged-in `gh` CLI were both dead ends, as before).
+- [x] **Live demo link** — done 2026-12-06 03:39 UTC:
+  https://haru-node.duckdns.org:10444/ (Japan server
+  /opt/pre-swap-check, systemd pre-swap-check.service, nginx 10444
+  TLS; homepage 200, `/api/health` ok, live USDC check 90/100,
+  unknown empty). Render was tried and abandoned: its free tier
+  requires a card for identity verification, so no card was added
+  and no Render service was created; the Japan server needs no card.
 - [ ] **Demo video ≤ 3 min** — not recorded. Script is in
       `DEMO_SCRIPT.md` (rewritten for v2 on 2026-12-05 UTC). Build it with
       `./scripts/make-video.sh` once the 5 screenshots exist; the

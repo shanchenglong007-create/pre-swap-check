@@ -16,9 +16,14 @@ new project, not an existing project with a new feature.
 
 ## Demo
 
-Live demo: _not hosted yet — `render.yaml` (Render free web service)
-and `Dockerfile` are prepared in this repo; deploying needs a Render /
-hosting login, see [SUBMISSION.md](SUBMISSION.md)._
+Live demo: https://haru-node.duckdns.org:10444/ — hosted on our own
+Japan server (systemd service, nginx TLS on port 10444). Verified
+2026-12-05 19:39 UTC: homepage HTTP 200, `/api/health` ok, live USDC
+check returns real data (9,694,376 holders, top-10 39.56%, top-pool
+liquidity $13.16M, pool age 218.8 days; deployment check scored USDC
+90/100 with no unknown core checks). Render was abandoned: its free
+tier requires a card for identity verification, so no card was added
+and no Render service was created.
 Run it locally in 30 seconds (below), then try USDC
 `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`, Wrapped SOL
 `So11111111111111111111111111111111111111112`, or BONK
@@ -249,6 +254,14 @@ Verdicts: ≥80 Looks OK (still DYOR) · 60–79 Caution · 40–59 High risk ·
   USDC check ("Too many requests for a specific RPC call") and
   the check still scored 90 — CoinGecko Token Info covered it,
   which is the v2 design point.
+- Live deployment verified 2026-12-05 19:39 UTC against
+  https://haru-node.duckdns.org:10444/ : homepage HTTP 200,
+  `/api/health` `{"ok":true}`, live USDC check returns real data
+  (holders 9,694,376, top-10 39.56%, top-pool SOL/USDC liquidity
+  $13,160,479, pool age 218.8 days, 24h volume $235,807,307). The
+  public Solana RPC again rate-limited `getTokenLargestAccounts`
+  on this check and the check still worked — CoinGecko Token Info
+  covered it, which is the v2 design point.
 - Pool-age note: all three top pools report age 218.8 days
   (created 2026-05-01 per GeckoTerminal). That is the date
   GeckoTerminal reports, not necessarily the true on-chain creation
