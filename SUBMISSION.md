@@ -81,10 +81,12 @@ zero dependencies:
 - `scripts/make-video.sh` — builds `demo.mp4` (~2:30) from 5 real
   screenshots; verified working on test frames in /tmp (refuses to
   run without the real frames — no mockup frames were shipped).
-  **No demo.mp4 exists in this repo**: the 150s / 165s figures were
-  pipeline tests on solid-colour test frames in /tmp, deleted
-  afterwards — they are not a demo video and must not be described
-  as one.
+  **Built for real on 2026-12-05 20:11 UTC**: `demo.mp4`, 150.0s,
+  1280x720, h264, from the 5 captured frames; captions checked
+  against the frames (USDC 90/100, BONK 80/100, holders 40.8%,
+  $2,000 about 2.3%). The mp4 is a binary and is not in the repo —
+  it needs uploading to YouTube/Loom/X from a logged-in browser
+  session before the link can go in the submission.
 - `screenshots/CAPTURE.md` — exact steps to capture the 5 real shots
   in a browser once the app is live.
 - `README.md`, `.env.example`, `DEMO_SCRIPT.md`, this file.
@@ -105,9 +107,14 @@ Verdict: **PASS — submission-ready on code, not yet submittable**
 (the four missing items above are the only blockers). Update
 2026-12-06 03:39 UTC: two of the four are now done — public repo
 pushed (7f16a9d) and live demo deployed on the Japan server
-(https://haru-node.duckdns.org:10444/). Remaining blockers are
-only the screenshots and the demo video, then the Superteam
-submission itself.
+(https://haru-node.duckdns.org:10444/). Update 2026-12-05 20:11 UTC:
+the other two are now done locally too — 5 real screenshots captured
+(20:03–20:08 UTC, all 1280px wide, USDC 90 / BONK 80 / $2,000 impact
+2.30%) and `demo.mp4` built from them (150.0s, 1280x720, ffprobe
+verified). What is left is only browser work: upload the 5 PNGs and
+`demo.mp4` (binaries — the GitHub connector only pushes text files),
+upload the video to YouTube/Loom/X for a public link, then submit on
+Superteam Earn.
 - `npm test` 10/10, re-run after the fix; smoke re-run SMOKE OK
   19:02–19:03 UTC.
 - A2 round 3 (R1–R8) closed item by item against the code: shared
@@ -140,20 +147,22 @@ submission itself.
   unknown empty). Render was tried and abandoned: its free tier
   requires a card for identity verification, so no card was added
   and no Render service was created; the Japan server needs no card.
-- [ ] **Demo video ≤ 3 min** — not recorded. Script is in
-      `DEMO_SCRIPT.md` (rewritten for v2 on 2026-12-05 UTC). Build it with
-      `./scripts/make-video.sh` once the 5 screenshots exist; the
-      script is verified on test frames and refuses to run without
-      real frames. **No mp4 exists in this repo** — the earlier
-      "150s / 165s" figures were pipeline tests on solid-colour
-      frames in /tmp, not a demo video. Upload (YouTube/Loom/X)
-      needs a browser and a logged-in account.
-- [ ] **2–4 screenshots / GIFs in the README** — not captured. This
-      machine has no usable standalone browser (`/opt/meta-chromium/
-      chrome` is the Muse browser shell and refuses headless start;
-      no other chromium/firefox/playwright installed). Exact steps
-      are in `screenshots/CAPTURE.md` — capture in a real browser
-      once the app is live (4 shots: empty, USDC, BONK, BONK $2,000).
+- [x] **Demo video ≤ 3 min** — built 2026-12-05 20:11 UTC:
+      `demo.mp4`, 150.0s, 1280x720, h264, from the 5 real screenshots
+      (`./scripts/make-video.sh`, captions verified against the
+      frames). Not yet uploaded: a public YouTube/Loom/X link still
+      needs a browser and a logged-in account, and the mp4 itself is
+      a binary that the GitHub connector cannot push.
+- [x] **2–4 screenshots / GIFs in the README** — captured
+      2026-12-05 20:03–20:08 UTC from the live demo with headless
+      Google Chrome 158 + puppeteer-core (installed for this; see
+      `screenshots/CAPTURE.md`). All 5 PNGs are 1280px wide and in
+      `screenshots/` locally; README embeds all 5. The PNGs are
+      binaries, so they still need uploading to the repo through the
+      GitHub web UI (browser) — the connector only pushes text
+      files. First BONK attempt capped at 59 (CoinGecko Token Info
+      429 at that moment); re-shot at 80/100 minutes later, the
+      capped frame was discarded.
 - [x] **Solana RPC reliability** — resolved in v2 (2026-12-05 UTC):
       holders and authorities now come from CoinGecko Token Info
       first; the public RPC is only a fallback. USDC/BONK/WSOL all

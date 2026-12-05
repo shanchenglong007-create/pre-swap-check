@@ -1,8 +1,13 @@
 # Demo script — 3 minutes max
 
-Status: script only — **no demo video exists yet**. The 150s / 165s
-figures from earlier work were pipeline tests on solid-colour frames
-in /tmp, not a recording of this app. Do not describe them as a demo.
+Status: **demo video built 2026-12-05 20:11 UTC — `demo.mp4`, 150.0s,
+1280x720, h264, from the 5 real screenshots** (captured 20:03–20:08
+UTC from the live demo; captions verified against the frames: USDC
+90/100, BONK 80/100, holders 40.8%, $2,000 about 2.3%). The mp4 is
+local only — upload to YouTube/Loom/X for a public link is still
+pending (needs a logged-in browser session). The earlier 150s / 165s
+figures were pipeline tests on solid-colour frames in /tmp, not a
+recording of this app; they were deleted and are not this video.
 
 Record the screen with voiceover. No face, no personal account needed.
 Target: 2:45, not 3:00 — the checks below are live queries and

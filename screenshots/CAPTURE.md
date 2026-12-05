@@ -1,9 +1,21 @@
 # Screenshots — how to capture them (real running app only)
 
-Status: 0 screenshots captured yet. No screenshot in this folder is a
-mockup, a drawing, or an AI image — do not add one.
+Status: captured 2026-12-05 20:03–20:08 UTC — 5 real PNGs in this
+folder, all 1280px wide, taken from the live demo
+https://haru-node.duckdns.org:10444/ with headless Google Chrome 158
+(downloaded .deb from dl.google.com, installed with dpkg) driven by
+puppeteer-core. No mockup, drawing, or AI image is in this folder.
+USDC 90/100, BONK 80/100, BONK $2,000 impact about 2.30%, Scoring
+table from the GitHub README. First BONK attempt capped at 59
+(CoinGecko Token Info answered 429 at that moment); re-shot minutes
+later at 80/100 once the limit cleared — the capped frame was
+discarded, not kept. The capture scripts live outside the repo at
+~/workspace/superteam-earn/.shot/ (shot.mjs, reshot.mjs); the Chrome
+.deb is there too. Note: /tmp is wiped on VM restart, so keep capture
+tooling under ~/workspace, not /tmp.
 
-Why nothing is here yet: this machine has no usable standalone browser.
+How the shots were taken (for re-shoots): this machine originally had
+no usable standalone browser.
 `/opt/meta-chromium/chrome` is the Muse browser shell and refuses to
 start headless ("Hatch WebGL domain policy is required for browser
 startup"); there is no other chromium/firefox/playwright on the machine,

@@ -290,17 +290,29 @@ browser.
 
 ## Screenshots
 
-_Not captured yet — see [screenshots/CAPTURE.md](screenshots/CAPTURE.md)
-for the exact steps. This machine has no usable standalone browser, so
-the shots must be taken in a real browser once the app is live. The
-README embeds the 4 app shots below (the listing asks for 2–4); a 5th
-frame, the scoring table, is used in the demo video only:_
-1. Empty state with the three example buttons (and the search box).
-2. USDC result (90/100, verdict + numbers table).
-3. BONK result (80/100).
-4. BONK with a $2,000 buy amount (price-impact section visible).
-5. (Video only) The scoring table from this README — what makes a
-   thin pool score low.
+Captured 2026-12-05 20:03–20:08 UTC from the live demo
+https://haru-node.duckdns.org:10444/ with headless Google Chrome 158
++ puppeteer-core (installed for this capture; see
+`screenshots/CAPTURE.md` for how). All 5 frames are 1280px wide, real
+renders of the running app — no mockups. Numbers as shown on the day:
+USDC 90/100 (top-pool liquidity $13.36M, Top-10 39.1%, 9,694,949
+holders, pool age 218.8 days); BONK 80/100 (liquidity $169.8K, Top-10
+40.8%, 1,015,128 holders, 218.8 days); BONK $2,000 buy/sell impact
+about 2.30%. (Live data drifts slightly run to run; the figures in the
+frames are the ones the app returned at capture time. The first BONK
+attempt capped at 59 because CoinGecko Token Info answered 429 at
+that moment; it was re-shot minutes later at 80/100 once the limit
+cleared — the capped frame was discarded, not kept.)
+
+![Empty state](screenshots/01-empty.png)
+![USDC result, 90/100](screenshots/02-usdc.png)
+![BONK result, 80/100](screenshots/03-bonk.png)
+![BONK with a $2,000 buy amount, about 2.30% impact](screenshots/04-buy-2000.png)
+![Scoring table from this README](screenshots/05-how-it-works.png)
+
+Demo video: `demo.mp4` (150.0s, 1280x720) built from these 5 frames
+with `./scripts/make-video.sh` on 2026-12-05 20:11 UTC; upload to
+YouTube/Loom/X pending (needs a logged-in browser session).
 
 ## Licence
 
