@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-swap Check — Solana token safety in plain language</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pre-swap check</h1>
+    <p class="sub">Paste a Solana token mint address. Get liquidity, pool age, mint / freeze authority, holder concentration and sell pressure — in plain language, before you buy.</p>
+    <p class="data-note">Data: CoinGecko API (GeckoTerminal onchain data, or CoinGecko API v3 Onchain when a key is configured) + Solana onchain data. <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> — data attributed wherever shown.</p>
+  </header>
+
+  <form id="form">
+    <label for="mint">Solana token mint address</label>
+    <div class="row">
+      <input id="mint" name="mint" type="text" autocomplete="off" spellcheck="false"
+        placeholder="e.g. EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" required>
+      <button type="submit" id="go">Check</button>
+    </div>
+    <div class="examples">
+      Try:
+      <button type="button" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+      <button type="button" data-mint="So11111111111111111111111111111111111111112">Wrapped SOL</button>
+      <button type="button" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+    </div>
+    <div class="search-row">
+      <label for="search">Or search by name</label>
+      <div class="row">
+        <input id="search" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. BONK">
+        <button type="button" id="searchBtn">Search</button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="amount-row">
+      <span>How much are you planning to buy?</span>
+      <button type="button" data-amount="25">$25</button>
+      <button type="button" data-amount="100" class="active">$100</button>
+      <button type="button" data-amount="500">$500</button>
+      <button type="button" data-amount="2000">$2,000</button>
+      <span class="hint">We estimate the price impact of that amount in the top pool — so you can see whether you could sell it back.</span>
+    </div>
+  </form>
+
+  <p id="status" class="status" aria-live="polite"></p>
+  <section id="result" hidden></section>
+
+  <footer>
+    <p>Not financial advice. A good score does not mean a token is safe — it only means the checks above did not find a red flag in live data at the time shown. “Unknown” means a check could not run; it does not mean safe.</p>
+    <p>No wallet connection. No funds move. Your mint address is sent only to this server, which forwards it to the CoinGecko and Solana endpoints above.</p>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
