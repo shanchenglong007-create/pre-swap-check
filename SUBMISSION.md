@@ -84,9 +84,9 @@ zero dependencies:
   **Built for real on 2026-12-05 20:11 UTC**: `demo.mp4`, 150.0s,
   1280x720, h264, from the 5 captured frames; captions checked
   against the frames (USDC 90/100, BONK 80/100, holders 40.8%,
-  $2,000 about 2.3%). The mp4 is a binary and is not in the repo —
-  it needs uploading to YouTube/Loom/X from a logged-in browser
-  session before the link can go in the submission.
+  $2,000 about 2.3%). Uploaded to YouTube 2026-12-06 04:19 UTC:
+  https://youtu.be/0v6y_ntwdyM (Unlisted, anyone with the link can
+  watch, 2:30, verified playing).
 - `screenshots/CAPTURE.md` — exact steps to capture the 5 real shots
   in a browser once the app is live.
 - `README.md`, `.env.example`, `DEMO_SCRIPT.md`, this file.
@@ -111,10 +111,11 @@ pushed (7f16a9d) and live demo deployed on the Japan server
 the other two are now done locally too — 5 real screenshots captured
 (20:03–20:08 UTC, all 1280px wide, USDC 90 / BONK 80 / $2,000 impact
 2.30%) and `demo.mp4` built from them (150.0s, 1280x720, ffprobe
-verified). What is left is only browser work: upload the 5 PNGs and
-`demo.mp4` (binaries — the GitHub connector only pushes text files),
-upload the video to YouTube/Loom/X for a public link, then submit on
-Superteam Earn.
+verified). Update 2026-12-06 04:19 UTC: the 5 PNGs are uploaded to
+the repo (web UI, commit 39f85b1, README renders, no 404) and the
+video is on YouTube: https://youtu.be/0v6y_ntwdyM (Unlisted,
+verified playing). What is left is only the Superteam Earn
+submission itself.
 - `npm test` 10/10, re-run after the fix; smoke re-run SMOKE OK
   19:02–19:03 UTC.
 - A2 round 3 (R1–R8) closed item by item against the code: shared
@@ -150,19 +151,18 @@ Superteam Earn.
 - [x] **Demo video ≤ 3 min** — built 2026-12-05 20:11 UTC:
       `demo.mp4`, 150.0s, 1280x720, h264, from the 5 real screenshots
       (`./scripts/make-video.sh`, captions verified against the
-      frames). Not yet uploaded: a public YouTube/Loom/X link still
-      needs a browser and a logged-in account, and the mp4 itself is
-      a binary that the GitHub connector cannot push.
+      frames). Uploaded 2026-12-06 04:19 UTC:
+      https://youtu.be/0v6y_ntwdyM (Unlisted, anyone with the link
+      can watch, verified playing).
 - [x] **2–4 screenshots / GIFs in the README** — captured
       2026-12-05 20:03–20:08 UTC from the live demo with headless
       Google Chrome 158 + puppeteer-core (installed for this; see
       `screenshots/CAPTURE.md`). All 5 PNGs are 1280px wide and in
-      `screenshots/` locally; README embeds all 5. The PNGs are
-      binaries, so they still need uploading to the repo through the
-      GitHub web UI (browser) — the connector only pushes text
-      files. First BONK attempt capped at 59 (CoinGecko Token Info
-      429 at that moment); re-shot at 80/100 minutes later, the
-      capped frame was discarded.
+      `screenshots/` locally; README embeds all 5. Uploaded to the
+      repo through the GitHub web UI 2026-12-06 04:15 UTC (commit
+      39f85b1); README renders all 5, no 404. First BONK attempt capped
+      at 59 (CoinGecko Token Info 429 at that moment); re-shot at
+      80/100 minutes later, the capped frame was discarded.
 - [x] **Solana RPC reliability** — resolved in v2 (2026-12-05 UTC):
       holders and authorities now come from CoinGecko Token Info
       first; the public RPC is only a fallback. USDC/BONK/WSOL all
